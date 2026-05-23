@@ -18,6 +18,116 @@
       min-height: 100vh;
     }
 
+    /* ── PIN screen ── */
+    #pinScreen {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 32px 24px;
+      background: linear-gradient(160deg, #1b5e20, #2e7d32, #388e3c);
+    }
+
+    .pin-card {
+      background: white;
+      border-radius: 24px;
+      padding: 36px 28px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .pin-lock { font-size: 3rem; margin-bottom: 12px; }
+
+    .pin-card h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .pin-card p {
+      font-size: 0.88rem;
+      color: #777;
+      margin-bottom: 28px;
+      line-height: 1.4;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .pin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2.5px solid #ccc;
+      transition: all 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: #2e7d32;
+      border-color: #2e7d32;
+      transform: scale(1.1);
+    }
+
+    .pin-dot.error {
+      background: #e53935;
+      border-color: #e53935;
+    }
+
+    /* Hidden real input (captures keyboard on mobile) */
+    #pinInput {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .pin-key {
+      background: #f5f5f5;
+      border: none;
+      border-radius: 14px;
+      padding: 18px 0;
+      font-size: 1.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.1s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pin-key:active { background: #e0e0e0; transform: scale(0.93); }
+
+    .pin-key.zero { grid-column: 2; }
+
+    .pin-key.del {
+      background: transparent;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    .pin-error {
+      color: #e53935;
+      font-size: 0.82rem;
+      margin-top: 16px;
+      min-height: 20px;
+      font-weight: 500;
+    }
+
     /* ── Header ── */
     header {
       background: linear-gradient(135deg, #2e7d32, #43a047);
@@ -29,19 +139,9 @@
       box-shadow: 0 2px 12px rgba(0,0,0,0.2);
     }
 
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    header h1 { font-size: 1.35rem; font-weight: 700; }
 
-    header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; }
-
-    .pwa-hint {
-      font-size: 0.7rem;
-      opacity: 0.75;
-      margin-top: 2px;
-    }
+    .pwa-hint { font-size: 0.7rem; opacity: 0.75; margin-top: 2px; }
 
     .progress-track {
       background: rgba(255,255,255,0.3);
@@ -59,20 +159,15 @@
       width: 0%;
     }
 
-    .progress-label {
-      font-size: 0.78rem;
-      margin-top: 5px;
-      opacity: 0.9;
-    }
+    .progress-label { font-size: 0.78rem; margin-top: 5px; opacity: 0.9; }
 
-    /* ── Main content ── */
+    /* ── Main ── */
     main {
       padding: 12px 14px 110px;
       max-width: 600px;
       margin: 0 auto;
     }
 
-    /* ── Category sections ── */
     .cat-header {
       display: flex;
       align-items: center;
@@ -99,7 +194,6 @@
       padding: 2px 8px;
     }
 
-    /* ── Item cards ── */
     .item-card {
       background: white;
       border-radius: 16px;
@@ -116,37 +210,24 @@
     }
 
     .item-card:active { transform: scale(0.97); }
-
-    .item-card.checked {
-      background: #fafafa;
-      opacity: 0.55;
-    }
+    .item-card.checked { background: #fafafa; opacity: 0.5; }
 
     .checkbox {
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 50%;
       border: 2.5px solid #ccc;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       transition: all 0.2s ease;
-      position: relative;
     }
 
-    .item-card.checked .checkbox {
-      background: #2e7d32;
-      border-color: #2e7d32;
-    }
+    .item-card.checked .checkbox { background: #2e7d32; border-color: #2e7d32; }
 
     .checkmark {
       display: none;
-      width: 6px;
-      height: 11px;
+      width: 6px; height: 11px;
       border: 2.5px solid white;
-      border-top: none;
-      border-left: none;
+      border-top: none; border-left: none;
       transform: rotate(40deg) translateY(-1px);
     }
 
@@ -157,38 +238,20 @@
     .item-info { flex: 1; min-width: 0; }
 
     .item-name {
-      font-size: 0.98rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: all 0.2s;
+      font-size: 0.98rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .item-card.checked .item-name {
-      text-decoration: line-through;
-      color: #aaa;
-    }
+    .item-card.checked .item-name { text-decoration: line-through; color: #aaa; }
 
-    .item-meta {
-      font-size: 0.78rem;
-      color: #999;
-      margin-top: 2px;
-    }
-
+    .item-meta { font-size: 0.78rem; color: #999; margin-top: 2px; }
     .item-card.checked .item-meta { color: #ccc; }
 
-    /* ── Empty / error states ── */
-    .empty-state {
-      text-align: center;
-      padding: 70px 24px 40px;
-    }
-
+    .empty-state { text-align: center; padding: 70px 24px 40px; }
     .empty-state .big-emoji { font-size: 4rem; display: block; margin-bottom: 16px; }
     .empty-state h2 { font-size: 1.2rem; font-weight: 700; color: #333; margin-bottom: 8px; }
     .empty-state p { font-size: 0.9rem; color: #888; line-height: 1.5; }
 
-    /* ── All done celebration ── */
     .all-done-banner {
       background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
       border: 1.5px solid #a5d6a7;
@@ -201,60 +264,88 @@
     .all-done-banner .big-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
     .all-done-banner p { font-size: 1rem; font-weight: 600; color: #2e7d32; }
 
-    /* ── Bottom send button ── */
     .send-btn {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       padding: 16px 24px;
       padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       background: #2e7d32;
       color: white;
-      font-size: 1.05rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
+      font-size: 1.05rem; font-weight: 700;
+      border: none; cursor: pointer;
       display: none;
-      align-items: center;
-      justify-content: center;
+      align-items: center; justify-content: center;
       gap: 10px;
       -webkit-tap-highlight-color: transparent;
-      letter-spacing: 0.2px;
     }
 
     .send-btn:active { background: #1b5e20; }
 
-    .send-btn .btn-icon { font-size: 1.3rem; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px); }
+    }
+
+    .shake { animation: shake 0.4s ease; }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-top">
-    <div>
-      <h1>🛒 Grocery List</h1>
-      <div class="pwa-hint" id="pwaHint"></div>
+<!-- PIN screen (shown only for encrypted links) -->
+<div id="pinScreen" style="display:none; min-height:100vh; display:none; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(160deg,#1b5e20,#2e7d32,#388e3c); padding:32px 24px;">
+  <div class="pin-card" id="pinCard">
+    <div class="pin-lock">🔒</div>
+    <h2>This list is PIN-protected</h2>
+    <p>Enter the 4-digit PIN your partner set when sharing this list</p>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot" id="d0"></div>
+      <div class="pin-dot" id="d1"></div>
+      <div class="pin-dot" id="d2"></div>
+      <div class="pin-dot" id="d3"></div>
     </div>
+    <input type="tel" id="pinInput" maxlength="4" inputmode="numeric" autocomplete="one-time-code">
+    <div class="pin-keypad">
+      <button class="pin-key" onclick="pinKey('1')">1</button>
+      <button class="pin-key" onclick="pinKey('2')">2</button>
+      <button class="pin-key" onclick="pinKey('3')">3</button>
+      <button class="pin-key" onclick="pinKey('4')">4</button>
+      <button class="pin-key" onclick="pinKey('5')">5</button>
+      <button class="pin-key" onclick="pinKey('6')">6</button>
+      <button class="pin-key" onclick="pinKey('7')">7</button>
+      <button class="pin-key" onclick="pinKey('8')">8</button>
+      <button class="pin-key" onclick="pinKey('9')">9</button>
+      <button class="pin-key zero" onclick="pinKey('0')">0</button>
+      <button class="pin-key del" onclick="pinDel()">⌫</button>
+    </div>
+    <div class="pin-error" id="pinError"></div>
   </div>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-  <div class="progress-label" id="progressLabel">Loading…</div>
-</header>
+</div>
 
-<main id="main"></main>
-
-<button class="send-btn" id="sendBtn" onclick="sendSummary()">
-  <span class="btn-icon">📤</span> Send update to partner
-</button>
+<!-- Grocery list (shown after PIN or for unprotected links) -->
+<div id="listView" style="display:none">
+  <header>
+    <h1>🛒 Grocery List</h1>
+    <div class="pwa-hint" id="pwaHint"></div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">Loading…</div>
+  </header>
+  <main id="main"></main>
+  <button class="send-btn" id="sendBtn" onclick="sendSummary()">
+    <span>📤</span> Send update to partner
+  </button>
+</div>
 
 <script>
   const CATEGORIES = {
     PRODUCE:       { label: "Fruits & Veg",    icon: "🥦" },
     DAIRY:         { label: "Dairy & Eggs",    icon: "🥛" },
     MEAT_FISH:     { label: "Meat & Fish",     icon: "🥩" },
-    BAKERY:        { label: "Bakery",           icon: "🥖" },
+    BAKERY:        { label: "Bakery",          icon: "🥖" },
     PANTRY:        { label: "Pantry",          icon: "🫙" },
     FROZEN:        { label: "Frozen",          icon: "🧊" },
     SNACKS:        { label: "Snacks & Sweets", icon: "🍫" },
@@ -262,54 +353,166 @@
     PERSONAL_CARE: { label: "Personal Care",   icon: "🧴" },
     HOUSEHOLD:     { label: "Household",       icon: "🧹" },
   };
-
   const CAT_ORDER = Object.keys(CATEGORIES);
 
-  let items = [];       // flat array from JSON
-  let checked = {};     // { itemIndex: true/false }
+  let items = [];
+  let checked = {};
   let storageKey = '';
+  let encryptedPayload = '';
+  let currentPin = '';
 
-  // ── Init ──────────────────────────────────────────────────────────────────
+  // ── Entry point ────────────────────────────────────────────────────────────
 
-  function init() {
-    // Show "Add to Home Screen" tip on iOS
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const isStandalone = window.navigator.standalone;
-    if (isIOS && !isStandalone) {
-      document.getElementById('pwaHint').textContent =
-        'Tip: tap Share → "Add to Home Screen" to install this app';
-    }
-
+  async function init() {
     const hash = location.hash.slice(1);
-    if (!hash) { renderEmpty(); return; }
+    if (!hash) { showListView(); renderEmpty(); return; }
 
-    try {
-      // URL-safe base64 → standard base64
-      const b64 = hash.replace(/-/g, '+').replace(/_/g, '/');
-      const json = decodeURIComponent(escape(atob(b64)));
-      const parsed = JSON.parse(json);
-      items = parsed.items || [];
+    if (hash.startsWith('ENC:')) {
+      encryptedPayload = hash.slice(4);
+      storageKey = 'grocery_' + encryptedPayload.slice(0, 20);
 
-      // Unique key for this exact list (first 20 chars of hash)
-      storageKey = 'grocery_' + hash.slice(0, 20);
-      const saved = localStorage.getItem(storageKey);
-      if (saved) checked = JSON.parse(saved);
-
-      render();
-    } catch (e) {
-      renderEmpty("Couldn't read the list", "The link might be broken. Ask for a new one!");
+      // Try remembered PIN from this session
+      const remembered = sessionStorage.getItem('pin_' + storageKey);
+      if (remembered) {
+        currentPin = remembered;
+        await tryDecrypt(remembered, false);
+      } else {
+        showPinScreen();
+      }
+    } else {
+      try {
+        const json = b64decode(hash);
+        storageKey = 'grocery_' + hash.slice(0, 20);
+        const saved = localStorage.getItem(storageKey);
+        if (saved) checked = JSON.parse(saved);
+        loadList(JSON.parse(json));
+      } catch(e) {
+        showListView();
+        renderEmpty('Couldn\'t read the list', 'The link might be broken. Ask for a new one!');
+      }
     }
   }
 
-  // ── Render ────────────────────────────────────────────────────────────────
+  // ── PIN logic ──────────────────────────────────────────────────────────────
+
+  let pinValue = '';
+
+  function showPinScreen() {
+    document.getElementById('pinScreen').style.display = 'flex';
+    document.getElementById('listView').style.display  = 'none';
+    // Focus hidden input so physical keyboard works too
+    setTimeout(() => document.getElementById('pinInput').focus(), 100);
+  }
+
+  function showListView() {
+    document.getElementById('pinScreen').style.display = 'none';
+    document.getElementById('listView').style.display  = 'block';
+  }
+
+  function pinKey(digit) {
+    if (pinValue.length >= 4) return;
+    pinValue += digit;
+    updateDots();
+    if (pinValue.length === 4) setTimeout(() => tryDecrypt(pinValue, true), 120);
+  }
+
+  function pinDel() {
+    pinValue = pinValue.slice(0, -1);
+    updateDots();
+    document.getElementById('pinError').textContent = '';
+    document.querySelectorAll('.pin-dot').forEach(d => d.classList.remove('error'));
+  }
+
+  function updateDots() {
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('d' + i).classList.toggle('filled', i < pinValue.length);
+    }
+  }
+
+  async function tryDecrypt(pin, animate) {
+    try {
+      const json = await decryptAES(encryptedPayload, pin);
+      const saved = localStorage.getItem(storageKey);
+      if (saved) checked = JSON.parse(saved);
+      sessionStorage.setItem('pin_' + storageKey, pin);
+      showListView();
+      loadList(JSON.parse(json));
+    } catch(e) {
+      if (animate) {
+        // Wrong PIN — shake and show error
+        document.querySelectorAll('.pin-dot').forEach(d => {
+          d.classList.remove('filled');
+          d.classList.add('error');
+        });
+        document.getElementById('pinCard').classList.add('shake');
+        setTimeout(() => {
+          document.getElementById('pinCard').classList.remove('shake');
+          document.querySelectorAll('.pin-dot').forEach(d => d.classList.remove('error'));
+          document.getElementById('pinError').textContent = 'Wrong PIN — try again';
+        }, 400);
+      } else {
+        // Session PIN was wrong (shouldn't happen, but fall back to entry screen)
+        showPinScreen();
+      }
+      pinValue = '';
+      updateDots();
+    }
+  }
+
+  // Physical keyboard support for the hidden input
+  document.getElementById('pinInput').addEventListener('input', function() {
+    const val = this.value.replace(/\D/g, '').slice(0, 4);
+    this.value = val;
+    pinValue = val;
+    updateDots();
+    if (val.length === 4) setTimeout(() => tryDecrypt(val, true), 120);
+  });
+
+  // ── AES-256-GCM decryption (Web Crypto API) ────────────────────────────────
+
+  async function decryptAES(base64Payload, pin) {
+    const enc = new TextEncoder();
+
+    // Derive 256-bit key from PIN using PBKDF2 (same params as Android)
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw', enc.encode(pin), { name: 'PBKDF2' }, false, ['deriveKey']
+    );
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: enc.encode('grocery-list-salt'), iterations: 100000, hash: 'SHA-256' },
+      keyMaterial,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+
+    const raw = b64ToBytes(base64Payload);
+    const iv         = raw.slice(0, 12);
+    const ciphertext = raw.slice(12);
+
+    const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
+    return new TextDecoder().decode(decrypted);
+  }
+
+  // ── List rendering ─────────────────────────────────────────────────────────
+
+  function loadList(parsed) {
+    items = parsed.items || [];
+    showListView();
+
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIOS && !window.navigator.standalone) {
+      document.getElementById('pwaHint').textContent =
+        'Tip: Share → "Add to Home Screen" to install';
+    }
+
+    render();
+  }
 
   function render() {
     const main = document.getElementById('main');
     main.innerHTML = '';
-
     if (items.length === 0) { renderEmpty(); return; }
 
-    // Group items by category, preserving their original index for check tracking
     const groups = {};
     items.forEach((item, idx) => {
       const cat = item.c || 'PANTRY';
@@ -317,43 +520,39 @@
       groups[cat].push({ item, idx });
     });
 
-    // Render in standard store order
-    const catsToRender = [
+    const order = [
       ...CAT_ORDER.filter(c => groups[c]),
       ...Object.keys(groups).filter(c => !CAT_ORDER.includes(c))
     ];
 
-    catsToRender.forEach(cat => {
-      const info = CATEGORIES[cat] || { label: cat, icon: '🛒' };
+    order.forEach(cat => {
+      const info    = CATEGORIES[cat] || { label: cat, icon: '🛒' };
       const entries = groups[cat];
 
-      const header = document.createElement('div');
-      header.className = 'cat-header';
-      header.innerHTML = `
+      const hdr = document.createElement('div');
+      hdr.className = 'cat-header';
+      hdr.innerHTML = `
         <span class="cat-emoji">${info.icon}</span>
         <span class="cat-title">${info.label}</span>
-        <span class="cat-count">${entries.length}</span>
-      `;
-      main.appendChild(header);
+        <span class="cat-count">${entries.length}</span>`;
+      main.appendChild(hdr);
 
       entries.forEach(({ item, idx }) => {
         const card = document.createElement('div');
         card.className = 'item-card' + (checked[idx] ? ' checked' : '');
-        card.setAttribute('data-idx', idx);
         card.onclick = () => toggle(idx, card);
 
-        const qty  = item.q > 1 ? `×${item.q}` : '';
+        const qty   = item.q > 1 ? `×${item.q}` : '';
         const price = item.p ? ` · €${Number(item.p).toFixed(2)}/unit` : '';
-        const meta = (qty + price).trim();
+        const meta  = (qty + price).trim();
 
         card.innerHTML = `
           <div class="checkbox"><div class="checkmark"></div></div>
           <span class="item-emoji">${item.e || '🛒'}</span>
           <div class="item-info">
-            <div class="item-name">${escHtml(item.n)}</div>
+            <div class="item-name">${esc(item.n)}</div>
             ${meta ? `<div class="item-meta">${meta}</div>` : ''}
-          </div>
-        `;
+          </div>`;
         main.appendChild(card);
       });
     });
@@ -366,14 +565,10 @@
     document.getElementById('main').innerHTML = `
       <div class="empty-state">
         <span class="big-emoji">📋</span>
-        <h2>${title}</h2>
-        <p>${body}</p>
-      </div>
-    `;
+        <h2>${title}</h2><p>${body}</p>
+      </div>`;
     document.getElementById('progressLabel').textContent = '';
   }
-
-  // ── Toggle check ──────────────────────────────────────────────────────────
 
   function toggle(idx, card) {
     checked[idx] = !checked[idx];
@@ -382,92 +577,67 @@
     updateProgress();
   }
 
-  // ── Progress ──────────────────────────────────────────────────────────────
-
   function updateProgress() {
     const total = items.length;
     const done  = Object.values(checked).filter(Boolean).length;
-    const pct   = total > 0 ? (done / total) * 100 : 0;
-
-    document.getElementById('progressFill').style.width = pct + '%';
-
+    document.getElementById('progressFill').style.width = (total > 0 ? done / total * 100 : 0) + '%';
     if (done === total && total > 0) {
-      document.getElementById('progressLabel').textContent = '🎉 All done — amazing!';
-      showAllDoneBanner();
+      document.getElementById('progressLabel').textContent = '🎉 All done!';
+      if (!document.getElementById('allDone')) {
+        const b = document.createElement('div');
+        b.id = 'allDone'; b.className = 'all-done-banner';
+        b.innerHTML = `<span class="big-emoji">🎉</span><p>You got everything! Tap the button to let your partner know.</p>`;
+        document.getElementById('main').prepend(b);
+      }
     } else {
       document.getElementById('progressLabel').textContent = `${done} of ${total} items checked off`;
-      removeAllDoneBanner();
+      const b = document.getElementById('allDone');
+      if (b) b.remove();
     }
   }
 
-  function showAllDoneBanner() {
-    if (document.getElementById('allDone')) return;
-    const banner = document.createElement('div');
-    banner.id = 'allDone';
-    banner.className = 'all-done-banner';
-    banner.innerHTML = `
-      <span class="big-emoji">🎉</span>
-      <p>You got everything! Tap the button below to let your partner know.</p>
-    `;
-    document.getElementById('main').prepend(banner);
-  }
-
-  function removeAllDoneBanner() {
-    const b = document.getElementById('allDone');
-    if (b) b.remove();
-  }
-
-  // ── Send summary ──────────────────────────────────────────────────────────
-
   function sendSummary() {
-    const got  = [];
-    const need = [];
-
+    const got = [], need = [];
     items.forEach((item, idx) => {
-      const qty = item.q > 1 ? ` ×${item.q}` : '';
+      const qty  = item.q > 1 ? ` ×${item.q}` : '';
       const line = `${item.e} ${item.n}${qty}`;
-      if (checked[idx]) got.push(line);
-      else               need.push(line);
+      (checked[idx] ? got : need).push(line);
     });
 
     let msg = '🛒 Grocery update:\n\n';
-
-    if (got.length > 0 && need.length > 0) {
-      msg += '✅ Got:\n'  + got.map(l => '  ' + l).join('\n') + '\n\n';
-      msg += '❌ Still need:\n' + need.map(l => '  ' + l).join('\n');
-    } else if (got.length === items.length) {
-      msg = '🎉 Done! Got absolutely everything on the list!';
+    if (got.length === items.length) {
+      msg = '🎉 Done! Got everything on the list!';
     } else {
-      msg += '❌ Haven\'t started yet:\n' + need.map(l => '  ' + l).join('\n');
+      if (got.length)  msg += '✅ Got:\n'        + got.map(l => '  ' + l).join('\n') + '\n\n';
+      if (need.length) msg += '❌ Still need:\n' + need.map(l => '  ' + l).join('\n');
     }
 
     if (navigator.share) {
-      navigator.share({ text: msg }).catch(() => fallbackCopy(msg));
+      navigator.share({ text: msg }).catch(() => copyFallback(msg));
     } else {
-      fallbackCopy(msg);
+      copyFallback(msg);
     }
   }
 
-  function fallbackCopy(text) {
+  function copyFallback(text) {
     navigator.clipboard.writeText(text)
-      .then(() => alert('✅ Summary copied! Paste it into WhatsApp or iMessage.'))
-      .catch(() => {
-        // Last resort: show in a textarea for manual copy
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.cssText = 'position:fixed;top:20px;left:20px;right:20px;height:200px;z-index:9999;padding:10px;font-size:14px;border-radius:10px;border:1px solid #ccc;';
-        document.body.appendChild(ta);
-        ta.select();
-        alert('Copy the text above, then paste it to your partner!');
-        ta.remove();
-      });
+      .then(() => alert('✅ Copied! Paste it into WhatsApp or iMessage.'))
+      .catch(() => alert(text));
   }
 
-  function escHtml(s) {
-    return String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  function b64decode(str) {
+    return decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/'))));
+  }
+
+  function b64ToBytes(str) {
+    const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from(bin, c => c.charCodeAt(0));
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
   init();

@@ -41,92 +41,40 @@
 
     .pin-lock { font-size: 3rem; margin-bottom: 12px; }
 
-    .pin-card h2 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 6px;
-    }
+    .pin-card h2 { font-size: 1.3rem; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+    .pin-card p { font-size: 0.88rem; color: #777; margin-bottom: 28px; line-height: 1.4; }
 
-    .pin-card p {
-      font-size: 0.88rem;
-      color: #777;
-      margin-bottom: 28px;
-      line-height: 1.4;
-    }
-
-    .pin-dots {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
+    .pin-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 28px; }
 
     .pin-dot {
-      width: 18px;
-      height: 18px;
+      width: 18px; height: 18px;
       border-radius: 50%;
       border: 2.5px solid #ccc;
       transition: all 0.15s ease;
     }
 
-    .pin-dot.filled {
-      background: #2e7d32;
-      border-color: #2e7d32;
-      transform: scale(1.1);
-    }
+    .pin-dot.filled { background: #2e7d32; border-color: #2e7d32; transform: scale(1.1); }
+    .pin-dot.error  { background: #e53935; border-color: #e53935; }
 
-    .pin-dot.error {
-      background: #e53935;
-      border-color: #e53935;
-    }
+    #pinInput { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 
-    /* Hidden real input (captures keyboard on mobile) */
-    #pinInput {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-      pointer-events: none;
-    }
-
-    .pin-keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 260px;
-      margin: 0 auto;
-    }
+    .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 260px; margin: 0 auto; }
 
     .pin-key {
       background: #f5f5f5;
       border: none;
       border-radius: 14px;
       padding: 18px 0;
-      font-size: 1.35rem;
-      font-weight: 600;
+      font-size: 1.35rem; font-weight: 600;
       cursor: pointer;
       transition: background 0.1s, transform 0.1s;
       -webkit-tap-highlight-color: transparent;
     }
 
     .pin-key:active { background: #e0e0e0; transform: scale(0.93); }
-
     .pin-key.zero { grid-column: 2; }
-
-    .pin-key.del {
-      background: transparent;
-      font-size: 1.1rem;
-      color: #555;
-    }
-
-    .pin-error {
-      color: #e53935;
-      font-size: 0.82rem;
-      margin-top: 16px;
-      min-height: 20px;
-      font-weight: 500;
-    }
+    .pin-key.del { background: transparent; font-size: 1.1rem; color: #555; }
+    .pin-error { color: #e53935; font-size: 0.82rem; margin-top: 16px; min-height: 20px; font-weight: 500; }
 
     /* ── Header ── */
     header {
@@ -140,85 +88,44 @@
     }
 
     header h1 { font-size: 1.35rem; font-weight: 700; }
-
     .pwa-hint { font-size: 0.7rem; opacity: 0.75; margin-top: 2px; }
 
-    .progress-track {
-      background: rgba(255,255,255,0.3);
-      border-radius: 10px;
-      height: 7px;
-      margin-top: 10px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      background: white;
-      height: 100%;
-      border-radius: 10px;
-      transition: width 0.35s ease;
-      width: 0%;
-    }
-
+    .progress-track { background: rgba(255,255,255,0.3); border-radius: 10px; height: 7px; margin-top: 10px; overflow: hidden; }
+    .progress-fill { background: white; height: 100%; border-radius: 10px; transition: width 0.35s ease; width: 0%; }
     .progress-label { font-size: 0.78rem; margin-top: 5px; opacity: 0.9; }
 
     /* ── Main ── */
-    main {
-      padding: 12px 14px 110px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
+    main { padding: 12px 14px 140px; max-width: 600px; margin: 0 auto; }
 
-    .cat-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 22px 0 8px 2px;
-    }
-
+    .cat-header { display: flex; align-items: center; gap: 10px; margin: 22px 0 8px 2px; }
     .cat-emoji { font-size: 2rem; line-height: 1; }
+    .cat-title { font-size: 1rem; font-weight: 700; color: #2e7d32; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cat-count { font-size: 0.75rem; color: #888; margin-left: auto; background: #e0e0e0; border-radius: 10px; padding: 2px 8px; }
 
-    .cat-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #2e7d32;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .cat-count {
-      font-size: 0.75rem;
-      color: #888;
-      margin-left: auto;
-      background: #e0e0e0;
-      border-radius: 10px;
-      padding: 2px 8px;
-    }
-
+    /* ── Item card ── */
     .item-card {
       background: white;
       border-radius: 16px;
-      padding: 13px 14px;
+      padding: 10px 10px 10px 14px;
       margin-bottom: 7px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.07);
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.25s ease;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
 
-    .item-card:active { transform: scale(0.97); }
     .item-card.checked { background: #fafafa; opacity: 0.5; }
 
     .checkbox {
-      width: 28px; height: 28px;
+      width: 26px; height: 26px;
       border-radius: 50%;
       border: 2.5px solid #ccc;
       flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       transition: all 0.2s ease;
+      cursor: pointer;
     }
 
     .item-card.checked .checkbox { background: #2e7d32; border-color: #2e7d32; }
@@ -233,20 +140,84 @@
 
     .item-card.checked .checkmark { display: block; }
 
-    .item-emoji { font-size: 1.7rem; flex-shrink: 0; line-height: 1; }
+    .item-emoji { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
 
-    .item-info { flex: 1; min-width: 0; }
+    .item-info { flex: 1; min-width: 0; cursor: pointer; }
 
     .item-name {
-      font-size: 0.98rem; font-weight: 600;
+      font-size: 0.95rem; font-weight: 600;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .item-card.checked .item-name { text-decoration: line-through; color: #aaa; }
 
-    .item-meta { font-size: 0.78rem; color: #999; margin-top: 2px; }
+    .item-notes {
+      font-size: 0.75rem; color: #888;
+      margin-top: 1px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      cursor: pointer;
+      font-style: italic;
+    }
+
+    .add-note {
+      font-size: 0.72rem; color: #bbb;
+      margin-top: 1px;
+      cursor: pointer;
+    }
+
+    .item-card.checked .item-notes,
     .item-card.checked .item-meta { color: #ccc; }
 
+    .item-meta { font-size: 0.73rem; color: #aaa; margin-top: 1px; }
+
+    /* ── Quantity controls ── */
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 1.1rem; font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.1s;
+      flex-shrink: 0;
+    }
+
+    .qty-btn:active { background: #c8e6c9; }
+
+    .qty-val {
+      font-size: 0.85rem; font-weight: 700;
+      color: #333;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .del-btn {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: #fce4ec;
+      color: #c62828;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.1s;
+    }
+
+    .del-btn:active { background: #ef9a9a; }
+
+    /* ── Empty / done states ── */
     .empty-state { text-align: center; padding: 70px 24px 40px; }
     .empty-state .big-emoji { font-size: 4rem; display: block; margin-bottom: 16px; }
     .empty-state h2 { font-size: 1.2rem; font-weight: 700; color: #333; margin-bottom: 8px; }
@@ -264,22 +235,156 @@
     .all-done-banner .big-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
     .all-done-banner p { font-size: 1rem; font-weight: 600; color: #2e7d32; }
 
-    .send-btn {
+    /* ── Bottom action bar ── */
+    .action-bar {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      padding: 16px 24px;
-      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      background: #2e7d32;
-      color: white;
-      font-size: 1.05rem; font-weight: 700;
-      border: none; cursor: pointer;
       display: none;
-      align-items: center; justify-content: center;
+      flex-direction: column;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .action-bar-row {
+      display: flex;
       gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .btn-add {
+      flex: 1;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px dashed #66bb6a;
+      background: white;
+      color: #2e7d32;
+      font-size: 1rem; font-weight: 600;
+      cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .send-btn:active { background: #1b5e20; }
+    .btn-send {
+      flex: 2;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: #2e7d32;
+      color: white;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-send:active { background: #1b5e20; }
+
+    /* ── Modals ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+    }
+
+    .modal-card {
+      position: fixed;
+      left: 50%; bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      background: white;
+      border-radius: 24px 24px 0 0;
+      padding: 24px 20px;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      z-index: 201;
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-handle {
+      width: 40px; height: 4px;
+      background: #e0e0e0; border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+
+    .modal-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; }
+
+    .modal-field { margin-bottom: 14px; }
+    .modal-field label { font-size: 0.82rem; color: #666; font-weight: 600; display: block; margin-bottom: 5px; }
+
+    .modal-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+      background: #fafafa;
+    }
+
+    .modal-input:focus { border-color: #66bb6a; background: white; }
+
+    .modal-row { display: flex; gap: 10px; }
+
+    .modal-emoji-input {
+      width: 64px;
+      text-align: center;
+      font-size: 1.4rem;
+    }
+
+    .modal-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fafafa;
+      font-family: inherit;
+      appearance: none;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .modal-btn-cancel {
+      flex: 1;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e0e0e0;
+      background: white;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .modal-btn-confirm {
+      flex: 2;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: #2e7d32;
+      color: white;
+      font-size: 0.95rem; font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .modal-btn-danger {
+      flex: 1;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid #ffcdd2;
+      background: #fff5f5;
+      color: #c62828;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
 
     @keyframes shake {
       0%,100% { transform: translateX(0); }
@@ -294,8 +399,8 @@
 </head>
 <body>
 
-<!-- PIN screen (shown only for encrypted links) -->
-<div id="pinScreen" style="display:none; min-height:100vh; display:none; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(160deg,#1b5e20,#2e7d32,#388e3c); padding:32px 24px;">
+<!-- PIN screen -->
+<div id="pinScreen" style="display:none; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; background:linear-gradient(160deg,#1b5e20,#2e7d32,#388e3c); padding:32px 24px;">
   <div class="pin-card" id="pinCard">
     <div class="pin-lock">🔒</div>
     <h2>This list is PIN-protected</h2>
@@ -324,7 +429,7 @@
   </div>
 </div>
 
-<!-- Grocery list (shown after PIN or for unprotected links) -->
+<!-- Grocery list view -->
 <div id="listView" style="display:none">
   <header>
     <h1>🛒 Grocery List</h1>
@@ -335,9 +440,78 @@
     <div class="progress-label" id="progressLabel">Loading…</div>
   </header>
   <main id="main"></main>
-  <button class="send-btn" id="sendBtn" onclick="sendSummary()">
-    <span>📤</span> Send update to partner
-  </button>
+  <div class="action-bar" id="actionBar">
+    <div class="action-bar-row">
+      <button class="btn-add" onclick="showAddModal()">＋ Add item</button>
+      <button class="btn-send" onclick="sendUpdatedList()">
+        <span>📤</span> Send updated list
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Notes edit modal -->
+<div id="notesModal" style="display:none">
+  <div class="modal-overlay" onclick="closeNotesModal()"></div>
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <h3>✏️ Item Note</h3>
+    <div class="modal-field">
+      <label>Brand, size, organic, special request…</label>
+      <input class="modal-input" type="text" id="notesInput" placeholder="e.g. organic, bio, 500g" maxlength="80">
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn-danger" onclick="clearNotes()">Clear</button>
+      <button class="modal-btn-cancel" onclick="closeNotesModal()">Cancel</button>
+      <button class="modal-btn-confirm" onclick="saveNotes()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add item modal -->
+<div id="addModal" style="display:none">
+  <div class="modal-overlay" onclick="closeAddModal()"></div>
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <h3>➕ Add Item</h3>
+    <div class="modal-field">
+      <label>Name & emoji</label>
+      <div class="modal-row">
+        <input class="modal-input modal-emoji-input" type="text" id="addEmoji" value="🛒" maxlength="4">
+        <input class="modal-input" type="text" id="addName" placeholder="Item name" style="flex:1">
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Category</label>
+      <select class="modal-select" id="addCategory"></select>
+    </div>
+    <div class="modal-field">
+      <div class="modal-row">
+        <div style="flex:1">
+          <label>Quantity</label>
+          <input class="modal-input" type="number" id="addQty" value="1" min="1" max="9999">
+        </div>
+        <div style="flex:1">
+          <label>Unit</label>
+          <select class="modal-select" id="addUnit">
+            <option value="pcs">pcs (pieces)</option>
+            <option value="g">g (grams)</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+            <option value="l">l (liters)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Note (optional)</label>
+      <input class="modal-input" type="text" id="addNotes" placeholder="Brand, organic, size…" maxlength="80">
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn-cancel" onclick="closeAddModal()">Cancel</button>
+      <button class="modal-btn-confirm" onclick="confirmAddItem()">Add to List</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -360,18 +534,27 @@
   let storageKey = '';
   let encryptedPayload = '';
   let currentPin = '';
+  let editingNotesIdx = -1;
 
   // ── Entry point ────────────────────────────────────────────────────────────
 
   async function init() {
+    // Populate add-item category dropdown
+    const sel = document.getElementById('addCategory');
+    CAT_ORDER.forEach(key => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = CATEGORIES[key].icon + ' ' + CATEGORIES[key].label;
+      sel.appendChild(opt);
+    });
+    sel.value = 'PANTRY';
+
     const hash = location.hash.slice(1);
     if (!hash) { showListView(); renderEmpty(); return; }
 
     if (hash.startsWith('ENC:')) {
       encryptedPayload = hash.slice(4);
       storageKey = 'grocery_' + encryptedPayload.slice(0, 20);
-
-      // Try remembered PIN from this session
       const remembered = sessionStorage.getItem('pin_' + storageKey);
       if (remembered) {
         currentPin = remembered;
@@ -400,7 +583,6 @@
   function showPinScreen() {
     document.getElementById('pinScreen').style.display = 'flex';
     document.getElementById('listView').style.display  = 'none';
-    // Focus hidden input so physical keyboard works too
     setTimeout(() => document.getElementById('pinInput').focus(), 100);
   }
 
@@ -434,16 +616,13 @@
       const json = await decryptAES(encryptedPayload, pin);
       const saved = localStorage.getItem(storageKey);
       if (saved) checked = JSON.parse(saved);
+      currentPin = pin;
       sessionStorage.setItem('pin_' + storageKey, pin);
       showListView();
       loadList(JSON.parse(json));
     } catch(e) {
       if (animate) {
-        // Wrong PIN — shake and show error
-        document.querySelectorAll('.pin-dot').forEach(d => {
-          d.classList.remove('filled');
-          d.classList.add('error');
-        });
+        document.querySelectorAll('.pin-dot').forEach(d => { d.classList.remove('filled'); d.classList.add('error'); });
         document.getElementById('pinCard').classList.add('shake');
         setTimeout(() => {
           document.getElementById('pinCard').classList.remove('shake');
@@ -451,7 +630,6 @@
           document.getElementById('pinError').textContent = 'Wrong PIN — try again';
         }, 400);
       } else {
-        // Session PIN was wrong (shouldn't happen, but fall back to entry screen)
         showPinScreen();
       }
       pinValue = '';
@@ -459,7 +637,6 @@
     }
   }
 
-  // Physical keyboard support for the hidden input
   document.getElementById('pinInput').addEventListener('input', function() {
     const val = this.value.replace(/\D/g, '').slice(0, 4);
     this.value = val;
@@ -468,29 +645,39 @@
     if (val.length === 4) setTimeout(() => tryDecrypt(val, true), 120);
   });
 
-  // ── AES-256-GCM decryption (Web Crypto API) ────────────────────────────────
+  // ── AES-256-GCM (Web Crypto API) ──────────────────────────────────────────
 
   async function decryptAES(base64Payload, pin) {
     const enc = new TextEncoder();
-
-    // Derive 256-bit key from PIN using PBKDF2 (same params as Android)
     const keyMaterial = await crypto.subtle.importKey(
       'raw', enc.encode(pin), { name: 'PBKDF2' }, false, ['deriveKey']
     );
     const key = await crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt: enc.encode('grocery-list-salt'), iterations: 100000, hash: 'SHA-256' },
-      keyMaterial,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['decrypt']
+      keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
     );
-
     const raw = b64ToBytes(base64Payload);
-    const iv         = raw.slice(0, 12);
+    const iv = raw.slice(0, 12);
     const ciphertext = raw.slice(12);
-
     const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
     return new TextDecoder().decode(decrypted);
+  }
+
+  async function encryptAES(data, pin) {
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw', enc.encode(pin), { name: 'PBKDF2' }, false, ['deriveKey']
+    );
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: enc.encode('grocery-list-salt'), iterations: 100000, hash: 'SHA-256' },
+      keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+    );
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(data));
+    const combined = new Uint8Array(12 + ciphertext.byteLength);
+    combined.set(iv, 0);
+    combined.set(new Uint8Array(ciphertext), 12);
+    return bytesToB64(combined);
   }
 
   // ── List rendering ─────────────────────────────────────────────────────────
@@ -498,14 +685,26 @@
   function loadList(parsed) {
     items = parsed.items || [];
     showListView();
-
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     if (isIOS && !window.navigator.standalone) {
-      document.getElementById('pwaHint').textContent =
-        'Tip: Share → "Add to Home Screen" to install';
+      document.getElementById('pwaHint').textContent = 'Tip: Share → "Add to Home Screen" to install';
     }
-
     render();
+  }
+
+  function qtyDisplay(item) {
+    const q = item.q || 1;
+    switch (item.u || 'pcs') {
+      case 'g':  return q + 'g';
+      case 'kg': return q + 'kg';
+      case 'ml': return q + 'ml';
+      case 'l':  return q + 'l';
+      default:   return '×' + q;
+    }
+  }
+
+  function stepForUnit(unit) {
+    return (unit === 'g' || unit === 'ml') ? 50 : 1;
   }
 
   function render() {
@@ -540,25 +739,33 @@
       entries.forEach(({ item, idx }) => {
         const card = document.createElement('div');
         card.className = 'item-card' + (checked[idx] ? ' checked' : '');
-        card.onclick = () => toggle(idx, card);
 
-        const qty   = item.q > 1 ? `×${item.q}` : '';
-        const price = item.p ? ` · €${Number(item.p).toFixed(2)}/unit` : '';
-        const meta  = (qty + price).trim();
+        const step = stepForUnit(item.u);
+        const priceStr = item.p ? ` · €${Number(item.p).toFixed(2)}/unit` : '';
+        const notesHtml = item.no
+          ? `<div class="item-notes" onclick="editNotes(event,${idx})">${esc(item.no)}</div>`
+          : `<div class="add-note" onclick="editNotes(event,${idx})">+ note</div>`;
 
         card.innerHTML = `
-          <div class="checkbox"><div class="checkmark"></div></div>
+          <div class="checkbox" onclick="toggle(${idx})"><div class="checkmark"></div></div>
           <span class="item-emoji">${item.e || '🛒'}</span>
-          <div class="item-info">
+          <div class="item-info" onclick="toggle(${idx})">
             <div class="item-name">${esc(item.n)}</div>
-            ${meta ? `<div class="item-meta">${meta}</div>` : ''}
-          </div>`;
+            ${notesHtml}
+            ${priceStr ? `<div class="item-meta">${priceStr}</div>` : ''}
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(event,${idx},${-step})">−</button>
+            <span class="qty-val">${qtyDisplay(item)}</span>
+            <button class="qty-btn" onclick="changeQty(event,${idx},${step})">+</button>
+          </div>
+          <button class="del-btn" onclick="removeItem(event,${idx})" title="Remove">✕</button>`;
         main.appendChild(card);
       });
     });
 
     updateProgress();
-    document.getElementById('sendBtn').style.display = 'flex';
+    document.getElementById('actionBar').style.display = 'flex';
   }
 
   function renderEmpty(title = 'No list yet', body = 'Ask your partner to share a link with you!') {
@@ -568,14 +775,103 @@
         <h2>${title}</h2><p>${body}</p>
       </div>`;
     document.getElementById('progressLabel').textContent = '';
+    document.getElementById('actionBar').style.display = 'flex';
   }
 
-  function toggle(idx, card) {
+  // ── Item interactions ──────────────────────────────────────────────────────
+
+  function toggle(idx) {
     checked[idx] = !checked[idx];
-    card.classList.toggle('checked', checked[idx]);
     localStorage.setItem(storageKey, JSON.stringify(checked));
-    updateProgress();
+    render();
   }
+
+  function changeQty(evt, idx, delta) {
+    evt.stopPropagation();
+    const step = stepForUnit(items[idx].u);
+    items[idx].q = Math.max(step, (items[idx].q || 1) + delta);
+    render();
+  }
+
+  function removeItem(evt, idx) {
+    evt.stopPropagation();
+    items.splice(idx, 1);
+    // Remap checked indices after removal
+    const newChecked = {};
+    Object.entries(checked).forEach(([k, v]) => {
+      const ki = parseInt(k);
+      if (ki < idx) newChecked[ki] = v;
+      else if (ki > idx) newChecked[ki - 1] = v;
+    });
+    checked = newChecked;
+    localStorage.setItem(storageKey, JSON.stringify(checked));
+    render();
+  }
+
+  // ── Notes modal ────────────────────────────────────────────────────────────
+
+  function editNotes(evt, idx) {
+    evt.stopPropagation();
+    editingNotesIdx = idx;
+    document.getElementById('notesInput').value = items[idx].no || '';
+    document.getElementById('notesModal').style.display = 'block';
+    setTimeout(() => document.getElementById('notesInput').focus(), 100);
+  }
+
+  function saveNotes() {
+    if (editingNotesIdx >= 0) {
+      items[editingNotesIdx].no = document.getElementById('notesInput').value.trim();
+    }
+    closeNotesModal();
+    render();
+  }
+
+  function clearNotes() {
+    if (editingNotesIdx >= 0) items[editingNotesIdx].no = '';
+    closeNotesModal();
+    render();
+  }
+
+  function closeNotesModal() {
+    document.getElementById('notesModal').style.display = 'none';
+    editingNotesIdx = -1;
+  }
+
+  // ── Add item modal ─────────────────────────────────────────────────────────
+
+  function showAddModal() {
+    document.getElementById('addName').value = '';
+    document.getElementById('addEmoji').value = '🛒';
+    document.getElementById('addQty').value = '1';
+    document.getElementById('addUnit').value = 'pcs';
+    document.getElementById('addNotes').value = '';
+    document.getElementById('addModal').style.display = 'block';
+    setTimeout(() => document.getElementById('addName').focus(), 100);
+  }
+
+  function confirmAddItem() {
+    const name = document.getElementById('addName').value.trim();
+    if (!name) { document.getElementById('addName').focus(); return; }
+    const emoji = document.getElementById('addEmoji').value.trim() || '🛒';
+    const cat   = document.getElementById('addCategory').value;
+    const qty   = Math.max(1, parseInt(document.getElementById('addQty').value) || 1);
+    const unit  = document.getElementById('addUnit').value;
+    const notes = document.getElementById('addNotes').value.trim();
+
+    const newItem = { n: name, e: emoji, q: qty, c: cat };
+    if (unit !== 'pcs') newItem.u = unit;
+    if (notes) newItem.no = notes;
+
+    items.push(newItem);
+    closeAddModal();
+    render();
+  }
+
+  function closeAddModal() {
+    document.getElementById('addModal').style.display = 'none';
+  }
+
+  // ── Progress ───────────────────────────────────────────────────────────────
 
   function updateProgress() {
     const total = items.length;
@@ -586,7 +882,7 @@
       if (!document.getElementById('allDone')) {
         const b = document.createElement('div');
         b.id = 'allDone'; b.className = 'all-done-banner';
-        b.innerHTML = `<span class="big-emoji">🎉</span><p>You got everything! Tap the button to let your partner know.</p>`;
+        b.innerHTML = `<span class="big-emoji">🎉</span><p>You got everything! Tap "Send updated list" to share it back.</p>`;
         document.getElementById('main').prepend(b);
       }
     } else {
@@ -596,32 +892,29 @@
     }
   }
 
-  function sendSummary() {
-    const got = [], need = [];
-    items.forEach((item, idx) => {
-      const qty  = item.q > 1 ? ` ×${item.q}` : '';
-      const line = `${item.e} ${item.n}${qty}`;
-      (checked[idx] ? got : need).push(line);
-    });
+  // ── Send updated list ──────────────────────────────────────────────────────
 
-    let msg = '🛒 Grocery update:\n\n';
-    if (got.length === items.length) {
-      msg = '🎉 Done! Got everything on the list!';
+  async function sendUpdatedList() {
+    const json = JSON.stringify({ v: 1, items: items });
+    let fragment;
+    if (currentPin) {
+      const encrypted = await encryptAES(json, currentPin);
+      fragment = 'ENC:' + encrypted;
     } else {
-      if (got.length)  msg += '✅ Got:\n'        + got.map(l => '  ' + l).join('\n') + '\n\n';
-      if (need.length) msg += '❌ Still need:\n' + need.map(l => '  ' + l).join('\n');
+      fragment = bytesToB64(new TextEncoder().encode(json));
     }
-
+    const url = location.origin + location.pathname + '#' + fragment;
+    const msg = "Here's the updated grocery list 🛒\n" + url;
     if (navigator.share) {
-      navigator.share({ text: msg }).catch(() => copyFallback(msg));
+      navigator.share({ text: msg }).catch(() => copyFallback(url));
     } else {
-      copyFallback(msg);
+      copyFallback(url);
     }
   }
 
   function copyFallback(text) {
     navigator.clipboard.writeText(text)
-      .then(() => alert('✅ Copied! Paste it into WhatsApp or iMessage.'))
+      .then(() => alert('✅ Link copied! Paste it into WhatsApp or iMessage.'))
       .catch(() => alert(text));
   }
 
@@ -634,6 +927,12 @@
   function b64ToBytes(str) {
     const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
     return Uint8Array.from(bin, c => c.charCodeAt(0));
+  }
+
+  function bytesToB64(bytes) {
+    let binary = '';
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
   }
 
   function esc(s) {
